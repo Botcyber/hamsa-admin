@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إدارة همسة</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#6C4CF1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+<meta name="referrer" content="no-referrer" />
+
+<script>try{var _m=localStorage.getItem("hamsa_mode");if(_m!=="dark"&&_m!=="light")_m="light";document.documentElement.dataset.mode=_m;}catch(e){}</script>
+<link rel="manifest" href="admin.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1FF;--card:#fff;--ink:#1B1533;--ink3:#8B85A3;--brand:#6C4CF1;--soft:#EFEBFF;--bad:#E0455F;--ok:#12A67A;--line:#EDE9FA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,-apple-system,sans-serif}
+body{padding-bottom:150px}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px 8px}
+h1{font-size:20px;margin:4px 0 12px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 8px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(108,76,241,.08)}
+label{display:block;font-size:13px;font-weight:700;color:#5A5478;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #E4E0F5;font:inherit;background:#fff;color:var(--ink)}
+button{padding:11px 16px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+button.ghost{background:var(--soft);color:var(--brand)}
+button.small{padding:7px 11px;font-size:12.5px;border-radius:10px}
+button.danger{background:var(--bad)}
+button.x{background:#FDECEF;color:var(--bad);padding:4px 9px;border-radius:9px;font-size:12px;font-weight:800;border:0}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--ink3);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px}
+.stat{background:#F7F5FF;border-radius:12px;padding:9px;text-align:center}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:11.5px;color:var(--ink3)}
+.user{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:9px;align-items:center}
+.user:last-child{border-bottom:0}
+.u-name{font-weight:800;font-size:14.5px}
+.u-sub{font-size:12px;color:var(--ink3);direction:ltr}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+.hidden{display:none!important}
+.pill{background:var(--soft);color:var(--brand);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800}
+.pill.warn{background:#FFF3E0;color:#A9701B}
+.pill.ok{background:#E7F6F3;color:#0F7F6C}
+.tabs{position:fixed;inset-inline:0;bottom:0;display:flex;flex-wrap:wrap;background:#fff;border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));z-index:50}
+.tabs button{flex:0 0 25%;background:transparent;color:var(--ink3);font-size:11.5px;font-weight:800;padding:7px 2px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.tabs button .ic{display:none}
+.tabs button.on{color:var(--brand);background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.fitem{background:#F9F8FF;border:1.5px solid var(--line);border-radius:14px;padding:8px;text-align:center;cursor:pointer}
+.fitem.on{border-color:var(--brand);background:#F1ECFF}
+.fitem img{width:100%;height:64px;object-fit:contain;display:block;margin-bottom:4px;background:#1B1730;border-radius:10px}
+.fitem b{font-size:11.5px;display:block;font-weight:800}
+.sw{width:26px;height:26px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.c-uc_a{background:#6C4CF1}.c-uc_b{background:#E2557F}.c-uc_c{background:#0F7F6C}.c-uc_d{background:#A97C1B}.c-uc_e{background:#1B1730}
+.sheet{position:fixed;inset:0;background:rgba(20,14,40,.45);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+.fb{border-bottom:1px solid var(--line);padding:10px 0}
+.fb:last-child{border-bottom:0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#F7F5FF;border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;margin:0 0 6px 6px}
+.ttchip{display:inline-flex;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--brand)}
+.ttchip.ct-b{background:#FDEBF1;color:#E2557F}.ttchip.ct-c{background:#E6F6F2;color:#0F7F6C}
+.ttchip.ct-d{background:#FFF6E0;color:#A97C1B}.ttchip.ct-e{background:#EEEEF3;color:#1B1730}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.head .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6C4CF1,#B18CFF);color:#fff;display:grid;place-items:center;font-weight:800}
+
+/* الوضع الليلي */
+:root[data-mode="dark"]{--bg:#0E0A1D;--card:#1A1436;--ink:#F3F0FC;--ink3:#9C95BA;--brand:#9074FF;--soft:#241C48;--line:#302856;color-scheme:dark}
+:root[data-mode="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-mode="dark"] .card{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+:root[data-mode="dark"] label{color:#B9B2D6}
+:root[data-mode="dark"] input,:root[data-mode="dark"] select,:root[data-mode="dark"] textarea{background:#221A45;border-color:var(--line);color:var(--ink)}
+:root[data-mode="dark"] button.ghost{background:#241C48;color:#B9A8FF}
+:root[data-mode="dark"] .stat{background:#221A45}
+:root[data-mode="dark"] .chip{background:#221A45}
+:root[data-mode="dark"] .ttchip{background:#241C48;color:#C3B4FF}
+:root[data-mode="dark"] .ttchip.ct-b{background:#3A1B2A;color:#FF9DBB}
+:root[data-mode="dark"] .ttchip.ct-c{background:#12302A;color:#5FD9BC}
+:root[data-mode="dark"] .ttchip.ct-d{background:#3A2E14;color:#F3D18A}
+:root[data-mode="dark"] .ttchip.ct-e{background:#2A2740;color:#D7D2EA}
+:root[data-mode="dark"] .pill{background:#241C48;color:#C3B4FF}
+:root[data-mode="dark"] .pill.ok{background:#12302A;color:#5FD9BC}
+:root[data-mode="dark"] .pill.warn{background:#3A2A16;color:#F0B36A}
+:root[data-mode="dark"] button.x{background:#3A1524;color:#FF9DB1}
+:root[data-mode="dark"] .tabs{background:#1A1436;border-color:var(--line)}
+:root[data-mode="dark"] .tabs button.on{background:#241C48;color:#C3B4FF}
+:root[data-mode="dark"] .err{color:#FF9DB1}
+:root[data-mode="dark"] .user{border-color:var(--line)}
+:root[data-mode="dark"] .u-name{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6C4 4.16 5.16 3 6.6 3h10.8C18.84 3 20 4.16 20 5.6v8.1c0 1.44-1.16 2.6-2.6 2.6H10.2l-4.1 3.5c-.62.53-1.6.09-1.6-.73V5.6z" fill="#fff"/></svg></div><div class="grow"><h1 style="margin:0">إدارة همسة</h1><div class="muted" id="whoami">لوحة تحكم التطبيق</div></div>
+    <button class="ghost small" onclick="toggleMode()" id="modeBtn" aria-label="الوضع الليلي">ليلي</button>
+    <button class="ghost small hidden" id="outBtn" onclick="logout()">خروج</button></div>
+
+  <div id="setupBox" class="card hidden">
+    <p class="muted" style="margin:0 0 6px">أول مرة: اكتب إيميلك وكلمة السر بتاعتك. بتتحفظ مشفّرة على السيرفر، ومحدش يشوفها.</p>
+    <label>إيميل الإدارة</label>
+    <input id="setupEmail" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="you@gmail.com">
+    <label>كلمة السر (٨ حروف على الأقل)</label>
+    <input id="setupPass" type="password" autocomplete="new-password">
+    <label>تأكيد كلمة السر</label>
+    <input id="setupPass2" type="password" autocomplete="new-password">
+    <div class="row" style="margin-top:14px"><button onclick="doSetup()">احفظ وابدأ</button></div>
+    <div id="setupErr" class="err"></div>
+  </div>
+
+  <form id="loginBox" class="card hidden" method="post" autocomplete="on" onsubmit="event.preventDefault();doLogin();return false;">
+    <label for="email">إيميل الإدارة</label>
+    <input id="email" name="username" type="email" inputmode="email" dir="ltr" autocomplete="username" placeholder="you@gmail.com">
+    <label for="pass">كلمة السر</label>
+    <input id="pass" name="password" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:14px"><button type="submit">دخول</button></div>
+    <div id="loginErr" class="err"></div>
+  </form>
+
+  <div id="pinBox" class="card hidden">
+    <p class="muted" style="margin:0 0 6px">الجلسة انتهت. اكتب الـPIN وهتدخل على طول — من غير إيميل ولا باسورد.</p>
+    <label for="resumePin">PIN الأدمن</label>
+    <input id="resumePin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" onkeydown="if(event.key==='Enter')doResume()">
+    <div class="row" style="margin-top:14px"><button onclick="doResume()">دخول بالـPIN</button><button class="ghost" onclick="showLoginScreen()">إيميل وباسورد</button></div>
+    <div id="pinErr" class="err"></div>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div id="t-overview"></div>
+    <div id="t-reports" class="hidden"></div>
+    <div id="t-frames" class="hidden"></div>
+    <div id="t-users" class="hidden"></div>
+    <div id="t-titles" class="hidden"></div>
+    <div id="t-bans" class="hidden"></div>
+    <div id="t-groups" class="hidden"></div>
+    <div id="t-broadcast" class="hidden"></div>
+    <div id="t-streak" class="hidden"></div>
+    <div id="t-wall" class="hidden"></div>
+    <div id="t-update" class="hidden"></div>
+    <div id="t-versions" class="hidden"></div>
+  </div>
+</div>
+
+<button id="acBtn" onclick="acToggle()" style="position:fixed;inset-inline-start:14px;bottom:168px;z-index:60;background:var(--brand);color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(108,76,241,.35)">مساعد شيكو</button>
+<div id="acPanel" class="hidden" style="position:fixed;inset-inline:10px;bottom:150px;top:90px;z-index:70;background:var(--card);border-radius:16px;box-shadow:0 12px 40px rgba(20,14,40,.35);display:flex;flex-direction:column;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)">
+    <b style="flex:1">مساعد شيكو</b>
+    <button class="small ghost" onclick="acToggle()">قفل</button>
+  </div>
+  <div id="acList" style="flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px"></div>
+  <div style="display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)">
+    <input id="acInput" placeholder="اكتب لمساعد شيكو…" onkeydown="if(event.key==='Enter')acSend()" style="flex:1">
+    <button onclick="acSend()">بعت</button>
+  </div>
+</div>
+
+<div class="tabs hidden" id="tabs">
+  <button data-t="overview" class="on" onclick="tab('overview')">نظرة</button>
+  <button data-t="reports" onclick="tab('reports')">بلاغات</button>
+  <button data-t="users" onclick="tab('users')">مستخدمين</button>
+  <button data-t="frames" onclick="tab('frames')">إطارات</button>
+  <button data-t="titles" onclick="tab('titles')">ألقاب</button>
+  <button data-t="bans" onclick="tab('bans')">حظر</button>
+  <button data-t="groups" onclick="tab('groups')">مجموعات</button>
+  <button data-t="broadcast" onclick="tab('broadcast')">رسالة</button>
+  <button data-t="streak" onclick="tab('streak')">استريك</button>
+  <button data-t="wall" onclick="tab('wall')">الحائط</button>
+  <button data-t="update" onclick="tab('update')">تحديث</button>
+  <button data-t="versions" onclick="tab('versions')">إصدارات</button>
+</div>
+
+<script>
+const KEY='hamsa_admin_token', AKEY='hamsa_admin_email', EXPK='hamsa_admin_exp', REMK='hamsa_admin_remember';
+const API='https://nhwxyyqwpvpimobqpmaa.supabase.co';
+const ANON='sb_publishable_B0_HFSZiJOO9bxDJj5LBeg_qfJTHk7j';
+const $=(id)=>document.getElementById(id);
+let token='';
+try{ token=localStorage.getItem(KEY)||''; }catch(e){ token=''; }
+function saveSession(t,email){ token=t; try{ localStorage.setItem(KEY,t); localStorage.setItem(EXPK,String(Date.now()+7*3600*1000)); if(email) localStorage.setItem(AKEY,email); }catch(e){} touchIdle(); }
+function clearSession(){ token=''; try{ localStorage.removeItem(KEY); localStorage.removeItem(EXPK); }catch(e){} clearTimeout(_idleT); }
+function sessionFresh(){ try{ const x=Number(localStorage.getItem(EXPK)||0); return !!token && x>Date.now(); }catch(e){ return false; } }
+let _idleT=null;
+function touchIdle(){ clearTimeout(_idleT); if(!token) return; _idleT=setTimeout(function(){ clearSession(); show(localStorage.getItem(REMK)?'pin':'login'); },5100000); }
+['click','keydown','touchstart','scroll'].forEach(function(ev){ document.addEventListener(ev,touchIdle,{passive:true}); });
+const TITLES={msg_10:'مشهور',msg_100:'نجم',msg_500:'أسطورة',age_6m:'معانا ٦ شهور',age_1y:'سنة معانا',age_2y:'سنتين معانا',age_5y:'خمس سنين',tier_silver:'فضي',tier_gold:'ذهبي',tier_plat:'بلاتيني',y2027:'٢٠٢٧'};
+const COLORS={uc_a:'بنفسجي',uc_b:'وردي',uc_c:'تركواز',uc_d:'ذهبي',uc_e:'أسود'};
+const KIND={photo:'إطار صورة',name:'إطار اسم',color:'لون يوزرنيم'};
+const CTMAP={uc_a:'a',uc_b:'b',uc_c:'c',uc_d:'d',uc_e:'e'};
+let CATALOG=[], CUSTOM=[], CURUSER=null;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const GATED=['admin_wall_add','admin_wall_update','admin_wall_del','admin_wall_move','admin_ban_user','admin_ban_device','admin_delete_account','admin_broadcast_send','admin_set_tier','admin_streak_add','admin_streak_del','admin_grant_item','admin_revoke_item','admin_unban_user','admin_unban_device','admin_title_delete','admin_trash_restore','admin_ban_device_hash','admin_unban_device_hash','admin_chat_send','admin_app_update_set','admin_title_create','admin_title_grant','admin_title_revoke','admin_unrevoke_item','admin_group_verify'];
+async function pinState(){ try{ return await rpcRaw('admin_pin_state',{p_token:token}); }catch(e){ return null; } }
+async function ensurePin(){
+  let st=null;
+  try{ st=await pinState(); }catch(e){ return true; }
+  if(!st||!st.pin||st.elevated) return true;
+  const pin=prompt('اكتب PIN الأدمن (٤ لـ ٨ أرقام) — بيتطلب قبل الأكشنز الخطيرة:');
+  if(pin===null) return false;
+  try{
+    const r=await rpcRaw('admin_elevate',{p_token:token,p_pin:String(pin).trim()});
+    if(r&&r.ok) return true;
+    alert(r&&r.error==='locked'?'محاولات PIN كتير — الباب مقفول ربع ساعة':'PIN غلط');
+  }catch(e){ alert(e.message); }
+  return false;
+}
+async function rpc(name,body){
+  if(GATED.includes(name)){
+    const ok=await ensurePin();
+    if(!ok) throw new Error('اتلغى — محتاج PIN');
+  }
+  return rpcRaw(name,body);
+}
+async function rpcRaw(name,body){
+  const res=await fetch(API+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:ANON,'Content-Type':'application/json',Authorization:'Bearer '+ANON},body:JSON.stringify(body||{})});
+  const txt=await res.text(); let data=null; try{data=txt?JSON.parse(txt):null;}catch(e){data=txt;}
+  if(!res.ok){ const m=(data&&(data.message||data.msg))||('خطأ '+res.status); if(String(m).indexOf('مش مسموح')>=0 && token) doLogout(); throw new Error(m); }
+  return data;
+}
+function show(which){
+  $('setupBox').classList.toggle('hidden',which!=='setup');
+  $('loginBox').classList.toggle('hidden',which!=='login');
+  $('pinBox').classList.toggle('hidden',which!=='pin');
+  $('panel').classList.toggle('hidden',which!=='panel');
+  $('tabs').classList.toggle('hidden',which!=='panel');
+  $('outBtn').classList.toggle('hidden',which!=='panel');
+}
+async function boot(){
+  paintMode();
+  try{ const r=await rpc('admin_login',{p_email:'',p_password:''}); if(r&&r.error==='setup'){show('setup');return;} }catch(e){}
+  if(token && sessionFresh()){ try{ await loadAll(); show('panel'); return; }catch(e){ clearSession(); } }
+  if(localStorage.getItem(REMK)){ show('pin'); const rp=$('resumePin'); if(rp) rp.focus(); return; }
+  const em=localStorage.getItem(AKEY); if(em) $('email').value=em;
+  show('login');
+}
+async function doSetup(){
+  const e=$('setupEmail').value.trim(), a=$('setupPass').value, b=$('setupPass2').value;
+  $('setupErr').textContent='';
+  if(!e||e.indexOf('@')<0){$('setupErr').textContent='اكتب إيميل صح';return;}
+  if(a!==b){$('setupErr').textContent='كلمتين السر مش زي بعض';return;}
+  try{ await rpc('admin_setup',{p_email:e,p_password:a}); localStorage.setItem(AKEY,e); $('email').value=e; show('login'); $('pass').focus(); }
+  catch(err){$('setupErr').textContent=err.message;}
+}
+async function doLogin(){
+  $('loginErr').textContent='';
+  try{
+    const e=$('email').value.trim();
+    const r=await rpc('admin_login',{p_email:e,p_password:$('pass').value});
+    if(!r||!r.ok) throw new Error(r&&r.error==='setup'?'مفيش كلمة سر متسجلة، اعمل حساب جديد':(r&&r.error==='locked'?'محاولات دخول كتير — الباب مقفول ربع ساعة، استنى وجرب تاني':'الإيميل أو كلمة السر غلط'));
+    saveSession(r.token,e);
+    try{ const rm=await rpcRaw('admin_remember_issue',{p_token:token}); if(rm&&rm.remember) localStorage.setItem(REMK,rm.remember); }catch(_e){}
+    $('whoami').textContent=e;
+    await loadAll(); show('panel');
+  }catch(err){$('loginErr').textContent=err.message;}
+}
+function doLogout(){ const t=token; clearSession(); show(localStorage.getItem(REMK)?'pin':'login'); if(t){ try{ fetch(API+'/rest/v1/rpc/admin_logout',{method:'POST',headers:{apikey:ANON,'Content-Type':'application/json',Authorization:'Bearer '+ANON},body:JSON.stringify({p_token:t})}); }catch(e){} } }
+function showLoginScreen(){ show('login'); const em=localStorage.getItem(AKEY); if(em) $('email').value=em; const p=$('pass'); if(p) p.focus(); }
+async function doResume(){
+  const el=$('resumePin'), err=$('pinErr');
+  const pin=((el&&el.value)||'').trim();
+  if(err) err.textContent='';
+  if(!pin){ if(err) err.textContent='اكتب الـPIN'; return; }
+  try{
+    const r=await rpcRaw('admin_resume',{p_remember:localStorage.getItem(REMK),p_pin:pin});
+    if(!r||!r.ok){
+      const e=r&&r.error;
+      if(e==='bad'){ localStorage.removeItem(REMK); showLoginScreen(); if(err) err.textContent='الجلسة دي مش معروفة — ادخل بالإيميل والباسورد'; return; }
+      if(err) err.textContent = e==='locked'?'محاولات كتير — الباب مقفول ربع ساعة':(e==='bad_pin'?'PIN غلط':'مش قادرين ندخل دلوقتي');
+      return;
+    }
+    if(el) el.value='';
+    saveSession(r.token, r.email);
+    $('whoami').textContent = r.email || '';
+    await loadAll(); show('panel');
+  }catch(e){ if(err) err.textContent=e.message; }
+}
+function logout(){ if(!confirm('تخرج من لوحة الإدارة؟')) return; doLogout(); }
+function toggleMode(){
+  const dark = document.documentElement.dataset.mode === 'dark';
+  const next = dark ? 'light' : 'dark';
+  document.documentElement.dataset.mode = next;
+  try{ localStorage.setItem('hamsa_mode', next); }catch(e){}
+  paintMode();
+}
+function paintMode(){
+  const dark = document.documentElement.dataset.mode === 'dark';
+  const b=$('modeBtn');
+  if(b){ b.textContent = dark ? 'نهاري' : 'ليلي'; b.setAttribute('aria-label', dark ? 'الوضع الفاتح' : 'الوضع الليلي'); }
+}
+
+function tab(t){
+  ['overview','reports','users','frames','titles','bans','groups','broadcast','streak','wall','update','versions'].forEach(k=>$('t-'+k).classList.toggle('hidden',k!==t));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t==='overview') loadOverview();
+  if(t==='reports') loadReports();
+  if(t==='users') loadUsers();
+  if(t==='frames') loadFrames();
+  if(t==='titles') loadTitles();
+  if(t==='bans') loadBans();
+  if(t==='groups') loadGroups();
+  if(t==='broadcast') loadBroadcast();
+  if(t==='streak') loadStreakAdmin();
+  if(t==='wall') loadWall();
+  if(t==='update') loadAppUpdate();
+  if(t==='versions') loadVersions();
+}
+function loadWall(){
+  const box=$('t-wall');
+  box.innerHTML='<div class="card"><h2>📌 حائط همسة</h2>'+
+    '<p class="muted">الكلام اللي بتكتبه هنا هو الوحيد اللي بيظهر للمستخدمين في الحائط. لو مفيش كلام، مفيش حائط خالص.</p>'+
+    '<label>الاسم</label><input id="wlAuthor" placeholder="مثال: همسة" maxlength="40"><label style="margin-top:8px">الكلام</label><textarea id="wlBody" rows="4" maxlength="600" placeholder="اكتب اللي عايز يظهر على الحائط…"></textarea>'+
+    ''+
+    '<button class="btn" style="margin-top:10px" onclick="addWall()">انشر على الحائط</button></div>'+
+    '<div class="card"><h2>الموجود</h2><div id="wlList" class="muted">بيتحمّل…</div></div>';
+  renderWallList();
+}
+async function renderWallList(){
+  const box=$('wlList'); if(!box) return;
+  try{
+    const items=await rpcRaw('admin_wall_list',{p_token:token});
+    if(!items||!items.length){ box.innerHTML='<div class="muted">الحائط فاضي — مفيش حاجة بتظهر للمستخدمين.</div>'; return; }
+    box.innerHTML=items.map((w,i)=>
+      '<div class="row" style="align-items:flex-start;gap:8px">'+
+        '<div class="grow"><div style="font-weight:800">'+escH(w.author||'همسة')+'</div><div style="white-space:pre-wrap">'+escH(w.body)+'</div>'+
+        '<div class="muted" style="font-size:12px">'+(w.author?escH(w.author)+' · ':'')+new Date(w.created_at).toLocaleString('ar-EG')+'</div></div>'+
+        '<div style="display:flex;flex-direction:column;gap:4px">'+
+          '<button class="small ghost" onclick="moveWall('+w.id+',\'up\')" '+(i===0?'disabled':'')+'>▲</button>'+
+          '<button class="small ghost" onclick="moveWall('+w.id+',\'down\')" '+(i===items.length-1?'disabled':'')+'>▼</button>'+
+          '<button class="small ghost" onclick="editWall('+w.id+')">تعديل</button>'+
+          '<button class="small ghost" onclick="delWall('+w.id+')">مسح</button>'+
+        '</div></div>').join('');
+  }catch(e){ box.textContent=e.message; }
+}
+function escH(t){ return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function addWall(){
+  const body=($('wlBody').value||'').trim(); if(!body){ alert('اكتب الكلام الأول'); return; }
+  try{ await rpc('admin_wall_add',{p_token:token,p_body:body,p_author:($('wlAuthor').value||'').trim()||null});
+    $('wlBody').value=''; $('wlAuthor').value=''; renderWallList(); }
+  catch(e){ alert(e.message); }
+}
+async function editWall(id){
+  const nb=prompt('الكلام الجديد:'); if(nb===null) return;
+  try{ await rpc('admin_wall_update',{p_token:token,p_id:id,p_body:nb}); renderWallList(); }catch(e){ alert(e.message); }
+}
+async function delWall(id){
+  if(!confirm('تمسح الكلام ده من الحائط؟')) return;
+  try{ await rpc('admin_wall_del',{p_token:token,p_id:id}); renderWallList(); }catch(e){ alert(e.message); }
+}
+async function moveWall(id,dir){
+  try{ await rpc('admin_wall_move',{p_token:token,p_id:id,p_dir:dir}); renderWallList(); }catch(e){ alert(e.message); }
+}
+function pinCardHTML(){
+  return '<div class="card" id="pinCard"><h2>🔒 PIN الأدمن</h2>'+
+    '<p class="muted" id="pinState">بيتحمّل…</p>'+
+    '<div class="row" style="gap:8px;flex-wrap:wrap">'+
+      '<button class="small" onclick="setPin()">تعيين / تغيير الـ PIN</button>'+
+      '<button class="small ghost" onclick="resetPin()">نسيته؟ صفّره بكلمة السر</button>'+
+    '</div>'+
+    '<p class="muted" style="margin-top:8px;font-size:12px">الـ PIN بيتطلب قبل: الحظر، فك الحظر، مسح حساب، البث، تغيير الباقة، إضافة/مسح ملابس، منح أو سحب عناصر. بعد ما تكتبه الباب بيفضل مفتوح ١٠ دقايق.</p></div>';
+}
+async function renderPin(){
+  const el=document.getElementById('pinState'); if(!el) return;
+  try{
+    const st=await pinState();
+    if(!st){ el.textContent='مش قادرين نقرا حالة الـ PIN'; return; }
+    el.innerHTML = st.pin
+      ? ('مفعّل ✅ ' + (st.elevated ? 'والباب مفتوح دلوقتي' + (st.minutes?(' ('+st.minutes+' دقيقة فاضلة)'):'') : 'ومقفول دلوقتي — هيتطلب قبل أي أكشن خطير'))
+      : 'مش مفعّل — الأكشنز الخطيرة بتشتغل من غير PIN. حطه عشان تتأمّن.';
+  }catch(e){ el.textContent=e.message; }
+}
+async function setPin(){
+  try{
+    const st=await pinState();
+    let oldp=null;
+    if(st&&st.pin){ oldp=prompt('اكتب الـ PIN الحالي:'); if(oldp===null) return; }
+    const p1=prompt('PIN جديد (٤ لـ ٨ أرقام):'); if(p1===null) return;
+    const p2=prompt('اكتبه تاني:'); if(p2===null) return;
+    if(String(p1).trim()!==String(p2).trim()){ alert('الرقمين مش زي بعض'); return; }
+    await rpcRaw('admin_pin_set',{p_token:token,p_pin:String(p1).trim(),p_old_pin:oldp?String(oldp).trim():null});
+    alert('تم ✅'); renderPin();
+  }catch(e){ alert(e.message); }
+}
+async function resetPin(){
+  const pw=prompt('عشان تصفّر الـ PIN اكتب كلمة سر الأدمن:'); if(pw===null) return;
+  try{ await rpcRaw('admin_pin_reset',{p_token:token,p_password:pw}); alert('اتصفّر — حط PIN جديد'); renderPin(); }
+  catch(e){ alert(e.message); }
+}
+async function loadAll(){
+  const s=await rpc('admin_stats',{p_token:token});
+  $('t-overview').innerHTML='<div class="card"><h2>نظرة سريعة</h2><div class="stats">'+
+    [['users','حساب'],['messages','رسالة'],['groups','جروب'],['quizzes','اختبار'],['statuses','ستوري'],['polls','تصويت'],['new_today','جديد النهاردة']]
+    .map(([k,l])=>'<div class="stat"><b>'+(s[k]||0)+'</b><span>'+l+'</span></div>').join('')+'</div></div>'+
+    '<div class="card"><h2>آخر الشغل</h2><div id="ov-recent" class="muted">بيتحمّل…</div></div>';
+  try{
+    const fb=await rpc('admin_feedback_list',{p_token:token});
+    const open=fb.filter(f=>(f.status||'open')==='open').length;
+    $('ov-recent').innerHTML='في <b>'+open+'</b> شكوى/اقتراح مفتوح من '+fb.length+' إجمالي. <button class="small ghost" onclick="tab(\'reports\')">افتح البلاغات</button>';
+  }catch(e){ $('ov-recent').textContent='مش عارفين نحمّل البلاغات'; }
+  $('t-overview').innerHTML += pinCardHTML();
+  renderPin();
+  $('whoami').textContent=localStorage.getItem(AKEY)||'لوحة تحكم التطبيق';
+  tab('overview');
+}
+function loadOverview(){}
+
+function fbActs(f){
+  return '<div class="row" style="margin-top:6px"><button class="small" onclick="fbSet('+f.id+',\'review\',this)">تم</button>'+
+    '<button class="small ghost" onclick="fbSet('+f.id+',\'solved\',this)">تم حل</button></div>';
+}
+function acts(fn,id,status){
+  return '<div class="row" style="margin-top:6px"><button class="small" onclick="'+fn+'('+id+',\'done\',this)">تم</button>'+
+    '<button class="small ghost" onclick="'+fn+'('+id+',\'ignore\',this)">تجاهل</button></div>';
+}
+async function openTrash(){
+  const old=$('trashSheet'); if(old) old.remove();
+  const box=document.createElement('div'); box.id='trashSheet'; box.className='sheet';
+  box.innerHTML='<div><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🗑️ سلة المهملات</h2><button class="small ghost" onclick="document.getElementById(\'trashSheet\').remove()">اقفل</button></div><div class="muted" style="margin:6px 0">الرسايل اللي اتشالت من الشات بعد معالجة البلاغ. تقدر ترجّعها.</div><div id="trashList" class="muted">بيتحمّل…</div></div>';
+  box.addEventListener('click',e=>{ if(e.target===box) box.remove(); });
+  document.body.appendChild(box);
+  await loadTrash();
+}
+async function loadTrash(){
+  const el=$('trashList'); if(!el) return;
+  try{
+    const tr=await rpc('admin_trash',{p_token:token});
+    el.innerHTML = tr.length? tr.map(m=>
+      '<div class="fb"><div style="margin:6px 0;line-height:1.7">'+esc(m.body||'(صورة)')+'</div>'+
+      '<div class="muted">لـ @'+esc(m.to_user||'—')+' · اتشالت: '+esc(String(m.deleted_at).slice(0,16))+(m.reason?(' · '+esc(m.reason)):'')+'</div>'+
+      '<div class="row" style="margin-top:6px"><button class="small ghost" onclick="restoreMsg(\''+m.id+'\')">رجّعها</button></div></div>').join('')
+      : '<p class="muted">السلة فاضية.</p>';
+  }catch(e){ el.textContent='مش عارفين نحمّل السلة: '+e.message; }
+}
+async function loadReports(){
+  $('t-reports').innerHTML='<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">الشكاوى والاقتراحات</h2><button class="small ghost" onclick="openTrash()">🗑️ السلة</button></div><div id="fbList" class="muted">بيتحمّل…</div></div>'+
+    '<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">البلاغات عن رسايل وحسابات</h2><button class="small ghost" onclick="openTrash()">🗑️ السلة</button></div><div class="muted" style="margin-bottom:8px">«تم» = إنذار للحساب اللي اتبلغ عليه · «تجاهل» = رسالة لصاحب البلاغ إن مفيش مخالفة</div><div id="rpList" class="muted">بيتحمّل…</div></div>';
+  try{
+    const fb=await rpc('admin_feedback_list',{p_token:token});
+    const openFb=fb.filter(f=>(f.status||'open')==='open');
+    const doneFb=fb.length-openFb.length;
+    $('fbList').innerHTML = (openFb.length? openFb.map(f=>
+      '<div class="fb"><div class="row"><span class="pill warn">جديد</span>'+
+      '<span class="muted">'+(f.kind==='complaint'?'شكوى':f.kind==='report'?'بلاغ':'اقتراح')+' · '+(f.from_user?('@'+esc(f.from_user)):'زائر')+'</span></div>'+
+      '<div style="margin:6px 0;line-height:1.7">'+esc(f.body)+'</div>'+
+      fbActs(f)+'</div>').join('')
+      : '<p class="muted">مفيش جديد — كل الشكاوى والاقتراحات اتعملت.</p>')+
+      (doneFb? '<p class="muted" style="margin-top:8px">'+doneFb+' عنصر متعمل قبل كده — مش ظاهر هنا.</p>':'');
+  }catch(e){ $('fbList').textContent='مش عارفين نحمّل: '+e.message; }
+  try{
+    const rp=await rpc('admin_reports_list',{p_token:token});
+    const openRp=rp.filter(r=>(r.status||'open')==='open');
+    const doneRp=rp.length-openRp.length;
+    $('rpList').innerHTML = (openRp.length? openRp.map(r=>
+      '<div class="fb"><div class="row"><span class="pill warn">جديد</span>'+
+      '<span class="muted">'+(r.kind==='user'?'حساب':r.kind==='page'?'صفحة':r.kind==='message'?'رسالة':esc(r.kind||'بلاغ'))+' · '+(r.target_user?('@'+esc(r.target_user)):'صفحة')+(r.reporter?(' · من @'+esc(r.reporter)):'')+'</span></div>'+
+      (r.body?'<div style="margin:6px 0">'+esc(String(r.body).slice(0,200))+'</div>':'')+
+      (r.note?'<div class="muted">السبب: '+esc(r.note)+'</div>':'')+
+      acts('rpSet',r.id,r.status||'open')+'</div>').join('')
+      : '<p class="muted">مفيش بلاغات جديدة.</p>')+
+      (doneRp? '<p class="muted" style="margin-top:8px">'+doneRp+' بلاغ اتعالج قبل كده — مش ظاهر هنا.</p>':'');
+  }catch(e){ $('rpList').textContent='مش عارفين نحمّل: '+e.message; }
+}
+async function restoreMsg(id){ try{ await rpc('admin_trash_restore',{p_token:token,p_message:id}); await loadTrash(); }catch(e){ alert(e.message); } }
+async function fbSet(id,action,el){ try{ const box=el&&el.closest?el.closest('.fb'):null; await rpc('admin_feedback_set',{p_token:token,p_id:id,p_action:action}); if(box) box.remove(); loadReports(); }catch(e){ alert(e.message); } }
+async function rpSet(id,action,el){ try{ const box=el&&el.closest?el.closest('.fb'):null; await rpc('admin_report_set',{p_token:token,p_id:id,p_action:action}); if(box) box.remove(); loadReports(); }catch(e){ alert(e.message); } }
+
+async function grantToUser(kind,item,label){
+  const u = prompt('يوزرنيم الحساب اللي هيتفتحله «'+(label||item)+'»؟');
+  if(!u) return;
+  try{
+    await rpc('admin_grant_item',{p_token:token,p_username:u.trim(),p_kind:kind,p_item:item,p_label:label||null});
+    CATALOG=[];
+    await loadFrames();
+    alert('اتفتح لـ '+u.trim()+' ✅');
+  }catch(e){ alert(e.message); }
+}
+async function loadFrames(){
+  try{ if(!CATALOG.length) CATALOG=await rpc('admin_frames',{p_token:token}); }catch(e){ CATALOG=[]; }
+  const sec=(kind,title)=>{
+    const items=CATALOG.filter(c=>c.kind===kind);
+    return '<div class="card"><h2>'+title+' ('+items.length+')</h2><div class="grid">'+items.map(c=>
+      '<div class="fitem"><img src="'+esc(c.url)+'" alt=""><b>'+esc(c.label)+'</b>'+
+      '<div class="muted" style="direction:ltr">'+esc(c.item)+'</div>'+
+      '<div class="muted">مفتوح لـ '+(c.grants||0)+'</div>'+
+      '<button class="small ghost" onclick="grantToUser(\''+kind+'\',\''+esc(c.item)+'\',\''+esc(c.label)+'\')">افتح لحساب</button>'+
+      '</div>').join('')+'</div></div>';
+  };
+  $('t-frames').innerHTML = sec('photo','إطارات الصور')+sec('name','إطارات الاسم')+
+    '<div class="card"><h2>ألوان اليوزرنيم</h2><div class="grid">'+Object.keys(COLORS).map(k=>
+      '<div class="fitem"><span class="sw c-'+k+'" style="margin:14px auto"></span><b>'+COLORS[k]+'</b><div class="muted" style="direction:ltr">'+k+'</div></div>').join('')+'</div></div>';
+}
+
+
+/* ---------- آخر ظهور بالعامية + قسم الإصدارات ---------- */
+function agoAr(iso){
+  if(!iso) return 'لسه مفتحش';
+  const t0 = new Date(iso).getTime(); if(!t0) return '';
+  const s = Math.max(0, Math.floor((Date.now()-t0)/1000));
+  if(s < 60) return 'دلوقتي';
+  const m = Math.floor(s/60);
+  if(m < 60) return 'من ' + (m===1?'دقيقة':m===2?'دقيقتين':(m<=10?m+' دقايق':m+' دقيقة'));
+  const h = Math.floor(m/60);
+  if(h < 24) return 'من ' + (h===1?'ساعة':h===2?'ساعتين':(h<=10?h+' ساعات':h+' ساعة'));
+  const d = Math.floor(h/24);
+  if(d < 30) return 'من ' + (d===1?'يوم':d===2?'يومين':(d<=10?d+' أيام':d+' يوم'));
+  const mo = Math.floor(d/30);
+  return 'من ' + (mo===1?'شهر':mo===2?'شهرين':mo+' شهر');
+}
+let VERS=null, VF='all', VQ='';
+function vmap(){
+  const m={};
+  if(VERS && VERS.users) VERS.users.forEach(u=>{ m[u.username]=u; });
+  return m;
+}
+function dotHTML(on){ return '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+(on?'#22c55e':'#9ca3af')+';margin-inline-end:5px"></span>'; }
+
+/* ---------- مساعد شيكو (شات الأدمن) ---------- */
+let AC_TIMER=null, AC_OPEN=false;
+function acToggle(){
+  AC_OPEN=!AC_OPEN;
+  $('acPanel').classList.toggle('hidden', !AC_OPEN);
+  $('acBtn').classList.toggle('hidden', AC_OPEN);
+  if(AC_OPEN){ acLoad(); AC_TIMER=setInterval(acLoad, 5000); }
+  else if(AC_TIMER){ clearInterval(AC_TIMER); AC_TIMER=null; }
+}
+async function acLoad(){
+  if(!AC_OPEN) return;
+  try{
+    const r = await rpcRaw('admin_chat_list',{p_token:token,p_after_id:0});
+    const msgs = (r&&r.msgs)||[];
+    const host=$('acList');
+    host.innerHTML = msgs.length ? msgs.map(m=>{
+      const mine = !!m.from_admin;
+      return '<div style="align-self:'+(mine?'flex-start':'flex-end')+';max-width:82%;background:'+(mine?'var(--soft)':'#F2F0F7')+';border-radius:12px;padding:8px 10px">'+
+        '<div style="white-space:pre-wrap;font-size:13.5px">'+esc(m.body)+'</div>'+
+        '<div class="muted" style="font-size:10.5px;margin-top:3px">'+(m.is_ack?'رد تلقائي · ':'')+agoAr(m.created_at)+'</div></div>';
+    }).join('') : '<p class="muted">مفيش رسايل لسه — اكتب أول رسالة.</p>';
+    host.scrollTop = host.scrollHeight;
+  }catch(e){}
+}
+async function acSend(){
+  const inp=$('acInput'); const body=(inp.value||'').trim(); if(!body) return;
+  inp.value='';
+  try{ await rpcRaw('admin_chat_send',{p_token:token,p_body:body}); await acLoad(); }
+  catch(e){ alert(e.message); }
+}
+
+async function loadVersions(force){
+  const box=$('t-versions'); if(!box) return;
+  box.innerHTML='<div class="card"><h2>إصدارات التطبيق</h2><div class="muted">بيتحمّل…</div></div>';
+  if(!VERS || force){
+    try{ VERS = await rpcRaw('admin_app_versions',{p_token:token}); }
+    catch(e){ box.innerHTML='<div class="card"><h2>إصدارات التطبيق</h2><div class="err">مش عارفين نحمّل: '+esc(e.message)+'</div></div>'; return; }
+  }
+  const s = (VERS && VERS.summary) || {};
+  const lv = (VERS && VERS.latest_version) || '';
+  box.innerHTML =
+    '<div class="card"><h2>إصدارات التطبيق</h2>'+
+      '<div class="muted" style="margin-bottom:8px">آخر إصدار: <b>'+esc(lv||'—')+'</b></div>'+
+      '<div class="stats" style="grid-template-columns:repeat(2,1fr)">'+
+        [['latest','آخر إصدار'],['old','قديم'],['unknown','غير معروف'],['online','متصل دلوقتي']]
+          .map(([k,l])=>'<div class="stat"><b>'+(s[k]||0)+'</b><span>'+l+'</span></div>').join('')+
+      '</div>'+
+      '<div class="muted" style="font-size:12px;margin-top:6px">الحسابات المخفية/النظام مستثناة من الأرقام ('+(s.system||0)+' حساب).</div>'+
+      '<div class="row" style="margin-top:10px">'+
+        '<button class="small '+(VF==='all'?'':'ghost')+'" onclick="VF=\'all\';loadVersions()">الكل</button>'+
+        '<button class="small '+(VF==='old'?'':'ghost')+'" onclick="VF=\'old\';loadVersions()">قديم</button>'+
+        '<button class="small '+(VF==='unknown'?'':'ghost')+'" onclick="VF=\'unknown\';loadVersions()">غير معروف</button>'+
+        '<button class="small '+(VF==='latest'?'':'ghost')+'" onclick="VF=\'latest\';loadVersions()">آخر إصدار</button>'+
+        '<button class="small ghost" onclick="loadVersions(true)">تحديث</button>'+
+      '</div>'+
+      '<input placeholder="دوّر بالاسم أو اليوزرنيم" value="'+esc(VQ)+'" oninput="VQ=this.value;renderVers()" style="margin-top:10px">'+
+    '</div>'+
+    '<div class="card"><h3>المستخدمين</h3><div id="vlist" class="muted">…</div></div>';
+  renderVers();
+}
+function renderVers(){
+  const host=$('vlist'); if(!host) return;
+  const lv=(VERS&&VERS.latest_version)||'';
+  let us=(VERS&&VERS.users)||[];
+  const q=(VQ||'').trim().toLowerCase();
+  if(q) us=us.filter(u=>((u.username||'')+' '+(u.display_name||'')).toLowerCase().indexOf(q)>=0);
+  if(VF!=='all') us=us.filter(u=>u.state===VF);
+  if(!us.length){ host.innerHTML='<p class="muted">مفيش نتايج.</p>'; return; }
+  host.innerHTML = us.map(u=>{
+    const st = u.state==='latest' ? '<span class="pill ok">آخر إصدار</span>'
+             : u.state==='old' ? '<span class="pill" style="background:#fde68a;color:#92400e">قديم'+(u.version?' · '+esc(u.version):'')+'</span>'
+             : '<span class="pill" style="background:#e5e7eb;color:#374151">إصدار غير معروف</span>';
+    return '<div class="user"><div class="grow">'+
+      '<div class="u-name">'+dotHTML(u.online)+esc(u.display_name||u.username)+(u.system?' <span class="pill">نظام</span>':'')+'</div>'+
+      '<div class="u-sub">@'+esc(u.username)+(u.version?' · '+esc(u.version):'')+(u.app?' · '+esc(u.app):'')+' · '+(u.online?'متصل دلوقتي':'آخر ظهور: '+agoAr(u.last_seen_at))+'</div>'+
+      '</div>'+st+'</div>';
+  }).join('');
+}
+
+async function loadUsers(q){
+  const term = q!==undefined ? q : (($('uq')||{}).value||'');
+  $('t-users').innerHTML='<div class="card"><h2>المستخدمين</h2>'+
+    '<input id="uq" placeholder="دوّر باليوزرنيم أو الاسم" value="'+esc(term)+'" oninput="debounceUsers()">'+
+    '<div id="ulist" class="muted" style="margin-top:10px">بيتحمّل…</div></div>';
+  try{
+    const us=await rpc('admin_users',{p_token:token,p_q:term||null,p_limit:60});
+    if(!VERS){ try{ VERS = await rpcRaw('admin_app_versions',{p_token:token}); }catch(e){} }
+    const VM = vmap();
+    $('ulist').innerHTML = us.length? us.map(u=>
+      '<div class="user"><div class="grow"><div class="u-name">'+dotHTML(VM[u.username]&&VM[u.username].online)+esc(u.name||u.username)+(u.verified?' ✓':'')+'</div>'+
+      '<div class="u-sub">@'+esc(u.username)+' · '+u.messages+' رسالة · '+(VM[u.username]?(VM[u.username].online?'متصل دلوقتي':'آخر ظهور: '+agoAr(VM[u.username].last_seen_at)):'لسه مفتحش')+'</div></div>'+
+      '<span class="pill">'+esc(u.tier)+'</span>'+
+      '<button class="small" onclick="openUser(\''+esc(u.username)+'\')">افتح</button></div>').join('')
+      : '<p class="muted">مفيش نتايج.</p>';
+    loadAudit();
+  }catch(e){ $('ulist').textContent='مش عارفين نحمّل: '+e.message; }
+}
+async function loadAudit(){
+  const host=$('ulist'); if(!host) return;
+  let rows=[];
+  try{ rows=await rpc('admin_audit_list',{p_token:token,p_limit:30}); }catch(e){ rows=[]; }
+  const box=document.createElement('div');
+  box.innerHTML='<div class="card" style="margin-top:12px"><h3>سجل الحذف</h3>'+
+    (rows&&rows.length? rows.map(r=>'<div class="user"><div class="grow"><div class="u-name">@'+esc(r.target||'')+'</div>'+
+      '<div class="u-sub">'+esc((r.at||'').slice(0,16).replace('T',' '))+' · '+esc(r.actor||'admin')+'</div></div>'+
+      '<span class="pill">'+esc(r.action==='delete_account'?'حذف حساب':r.action)+'</span></div>').join('')
+      : '<p class="muted">لسه مفيش عمليات.</p>')+'</div>';
+  host.appendChild(box);
+}
+let utimer=null;
+function debounceUsers(){ clearTimeout(utimer); const v=($('uq')||{}).value||''; utimer=setTimeout(()=>loadUsers(v),350); }
+
+async function openUser(username){
+  try{
+    const u=await rpc('admin_user_detail',{p_token:token,p_username:username});
+    CURUSER=u;
+    if(!CATALOG.length){ try{ CATALOG=await rpc('admin_frames',{p_token:token}); }catch(e){} }
+    const old=$('usheet'); if(old) old.remove();
+    const box=document.createElement('div'); box.id='usheet'; box.className='sheet';
+    box.innerHTML='<div>'+userSheet(u)+'</div>';
+    box.addEventListener('click',e=>{ if(e.target===box) box.remove(); });
+    document.body.appendChild(box);
+    loadUserDevices(u.username);
+  }catch(e){ alert(e.message); }
+}
+async function loadUserDevices(username){
+  const el=document.getElementById('udev'); if(!el) return;
+  try{
+    const r=await rpc('admin_user_devices',{p_token:token,p_username:username});
+    const ds=(r&&r.devices)||[];
+    el.innerHTML = ds.length ? ds.map(d=>{
+      const name = esc(d.label||d.device||'جهاز');
+      const sub = [d.manufacturer,d.model].filter(Boolean).join(' ');
+      return '<div class="user"><div class="grow"><div class="u-name">'+name+(d.banned?' <span class="pill">محظور</span>':'')+'</div>'+
+        '<div class="u-sub" dir="ltr">'+esc(String(d.hash||d.device||'').slice(0,18))+'…</div>'+
+        (sub?'<div class="muted">'+esc(sub)+'</div>':'')+
+        (d.reason?'<div class="muted">السبب: '+esc(d.reason)+'</div>':'')+
+        '</div>'+(d.banned
+          ? '<button class="small ghost" onclick="unbanDeviceHash(\''+esc(d.hash||d.device)+'\')">فك حظر الجهاز</button>'
+          : '<button class="small danger" onclick="banDeviceHash(\''+esc(d.hash||d.device)+'\',\''+esc(name).replace(/'/g,'')+'\')">احظر الجهاز</button>')+
+        '</div>';
+    }).join('') : '<p class="muted">مفيش أجهزة متسجلة للحساب ده.</p>';
+  }catch(e){ el.textContent='مش عارفين نحمّل الأجهزة: '+e.message; }
+}
+async function banDeviceHash(hash,label){
+  const reason=prompt('سبب حظر الجهاز (اختياري):')||null;
+  try{ const r=await rpc('admin_ban_device_hash',{p_token:token,p_hash:hash,p_reason:reason});
+    alert('اتحظر الجهاز'+(label?(' '+label):'')); if(CURUSER) loadUserDevices(CURUSER.username); loadBans(); }
+  catch(e){ alert(e.message); }
+}
+async function unbanDeviceHash(hash){
+  try{ await rpc('admin_unban_device_hash',{p_token:token,p_hash:hash});
+    alert('اتفك حظر الجهاز'); if(CURUSER) loadUserDevices(CURUSER.username); loadBans(); }
+  catch(e){ alert('مش عارفين نفك حظر الجهاز: '+(e.message||'')); }
+}
+function ownedChips(u,kind,list){
+  const label=(id)=> kind==='color' ? (COLORS[id]||id) : ((CATALOG.filter(c=>c.kind===kind&&c.item===id)[0]||{}).label||id);
+  const cur = kind==='photo'?u.equipped_photo_frame : kind==='name'?u.equipped_name_frame : u.username_color;
+  return list.length? list.map(id=>'<span class="chip">'+(id===cur?'✓ ':'')+esc(label(id))+
+    ' <button class="x" onclick="revokeItem(\''+kind+'\',\''+esc(id)+'\')">قفل</button></span>').join('') : '<span class="muted">مفيش</span>';
+}
+function userSheet(u){
+  const revoked=(u.revoked||[]).map(r=>'<span class="chip">'+esc(r.item)+' <button class="x" onclick="unrevokeItem(\''+r.kind+'\',\''+esc(r.item)+'\')">استعادة</button></span>').join('');
+  const custom=(u.custom_titles||[]).map(t=>'<span class="ttchip ct-'+(CTMAP[t.color]||'a')+'" style="margin:0 0 6px 6px">'+esc(t.name)+
+    ' <button class="x" style="margin-inline-start:6px" onclick="revokeTitle(\''+t.id+'\')">شيل</button></span>').join('');
+  const earned=(u.earned_titles||[]).filter(k=>TITLES[k]).map(k=>'<span class="chip">'+esc(TITLES[k])+'</span>').join('');
+  const tierSel=['free','silver','gold','platinum'].map(t=>'<option value="'+t+'"'+(u.tier===t?' selected':'')+'>'+t+'</option>').join('');
+  return '<div class="row"><div class="grow"><h2 style="margin:0">'+esc(u.name||u.username)+'</h2>'+
+    '<div class="u-sub">@'+esc(u.username)+'</div></div><button class="ghost small" onclick="closeUser()">اقفل</button></div>'+
+    '<div class="card"><div class="row"><span class="muted">الباقة</span><select style="width:auto" onchange="setTier(\''+esc(u.username)+'\',this.value)">'+tierSel+'</select></div></div>'+
+    '<div class="card"><h3>إطارات الصورة</h3>'+ownedChips(u,'photo',u.photo_frames||[])+
+      '<div class="row" style="margin-top:8px"><button class="small ghost" onclick="picker(\'photo\')">＋ إدي إطار</button></div></div>'+
+    '<div class="card"><h3>إطارات الاسم</h3>'+ownedChips(u,'name',u.name_frames||[])+
+      '<div class="row" style="margin-top:8px"><button class="small ghost" onclick="picker(\'name\')">＋ إدي إطار</button></div></div>'+
+    '<div class="card"><h3>لون اليوزرنيم</h3>'+ownedChips(u,'color',u.colors||[])+
+      '<div class="row" style="margin-top:8px"><button class="small ghost" onclick="picker(\'color\')">＋ إدي لون</button></div></div>'+
+    '<div class="card"><h3>الألقاب</h3>'+(custom||'<span class="muted">مفيش ألقاب مخصصة</span>')+
+      '<div class="muted" style="margin:8px 0 4px">ألقاب التطبيق:</div><div>'+(earned||'<span class="muted">مفيش</span>')+'</div>'+
+      '<div class="row" style="margin-top:8px"><button class="small ghost" onclick="titlePicker()">＋ إدي لقب</button></div></div>'+
+    '<div class="card"><h3>الأجهزة</h3><div id="udev" class="muted">بيتحمّل…</div></div>'+
+    '<div class="card"><h3>الحظر</h3><div class="row">'+
+      '<button class="small danger" onclick="banThisUser()">حظر الحساب</button>'+
+      '<button class="small ghost" onclick="banThisDevice()">حظر الجهاز</button>'+
+      '<button class="small ghost" onclick="unbanThis()">فك الحظر</button></div></div>'+
+    (revoked?'<div class="card"><h3>مقفول عنه</h3>'+revoked+'</div>':'')+
+    '<div class="card" style="border:1px solid #F3C9CE"><h3 style="color:#B42318;margin-bottom:6px">حذف الحساب نهائي</h3>'+
+      '<p class="muted" style="margin:0 0 10px;font-size:13px">بيتشال خالص: البروفايل، الحساب، رسايله، محاولاته، حيطه، ستوريه، عضويته في الجروبات. الاسم يرجع متاح للتسجيل من جديد. مفيش رجوع.</p>'+
+      '<button class="small danger" onclick="deleteAccountAsk(\''+esc(u.username)+'\')">احذف الحساب</button></div>';
+}
+function deleteAccountAsk(uname){
+  const old=document.getElementById('delsheet'); if(old) old.remove();
+  const box=document.createElement('div'); box.id='delsheet'; box.className='sheet'; box.style.zIndex=120;
+  box.innerHTML='<div class="card" style="max-width:460px;margin:auto;text-align:start">'+
+    '<h2 style="margin:0 0 6px;color:#B42318">حذف حساب نهائي</h2>'+
+    '<p class="muted" style="font-size:13px;line-height:1.8">هيتم حذف <b>@'+esc(uname)+'</b> خالص: البروفايل، حساب الدخول، رسايله، محاولاته في الاختبارات، حيطه، ستوريه، وعضويته في الجروبات. مفيش أي رجوع بعد كده، والاسم هيرجع متاح لأي حد يسجل بيه.</p>'+
+    '<label>اكتب اسم الحساب للتأكيد</label>'+
+    '<input id="delname" placeholder="'+esc(uname)+'" autocomplete="off" autocapitalize="none">'+
+    '<div class="row" style="margin-top:12px"><button class="ghost" onclick="document.getElementById(\'delsheet\').remove()">إلغاء</button>'+
+    '<button class="danger" onclick="deleteAccountGo(\''+esc(uname)+'\')">احذف نهائي</button></div>'+
+    '<p id="delerr" class="muted" style="color:#B42318;font-size:12px;margin:8px 0 0"></p></div>';
+  box.addEventListener('click',e=>{ if(e.target===box) box.remove(); });
+  document.body.appendChild(box);
+  const i=document.getElementById('delname'); if(i) i.focus();
+}
+async function deleteAccountGo(uname){
+  const v=(((document.getElementById('delname')||{}).value)||'').trim().replace('@','').toLowerCase();
+  const err=document.getElementById('delerr');
+  if(v!==String(uname).toLowerCase()){ if(err) err.textContent='الاسم مش مطابق — اكتب @'+uname+' بالظبط'; return; }
+  try{
+    const r=await rpc('admin_delete_account',{p_token:token,p_username:uname});
+    const b=document.getElementById('delsheet'); if(b) b.remove();
+    closeUser();
+    alert('اتحذف @'+(r&&r.username||uname)+' نهائي — الاسم بقى متاح');
+    loadUsers();
+  }catch(e){ if(err) err.textContent=e.message; else alert(e.message); }
+}
+function closeUser(){ const b=$('usheet'); if(b) b.remove(); }
+async function banThisUser(){ try{ await rpc('admin_ban_user',{p_token:token,p_username:CURUSER.username,p_reason:null}); alert('اتحظر'); }catch(e){ alert(e.message); } }
+async function banThisDevice(){ try{ const r=await rpc('admin_ban_device',{p_token:token,p_username:CURUSER.username,p_reason:null}); alert('اتحظر '+r.devices+' جهاز'); }catch(e){ alert(e.message); } }
+async function unbanThis(){
+  try{ await rpc('admin_unban_user',{p_token:token,p_username:CURUSER.username}); }
+  catch(e){ alert('مش عارفين نفك الحظر: '+(e.message||'')); return; }
+  alert('اتفك حظر الحساب'); closeUser(); tab('bans');
+}
+async function picker(kind){
+  let items=[];
+  if(kind==='color') items=Object.keys(COLORS).map(k=>({item:k,label:COLORS[k]}));
+  else items=CATALOG.filter(c=>c.kind===kind);
+  const own = kind==='photo'? (CURUSER.photo_frames||[]) : kind==='name'? (CURUSER.name_frames||[]) : (CURUSER.colors||[]);
+  const old=$('pick'); if(old) old.remove();
+  const box=document.createElement('div'); box.id='pick'; box.className='sheet'; box.style.zIndex=90;
+  box.innerHTML='<div><h2>'+KIND[kind]+'</h2><div class="grid">'+items.map(c=>{
+    const has=own.indexOf(c.item)>=0;
+    return '<div class="fitem'+(has?' on':'')+'" onclick="'+(has?'':'grantItem(\''+kind+'\',\''+esc(c.item)+'\',\''+esc(c.label)+'\')')+'">'+
+      (c.url?'<img src="'+esc(c.url)+'" alt="">':'<span class="sw c-'+c.item+'" style="margin:14px auto"></span>')+
+      '<b>'+esc(c.label)+'</b><div class="muted">'+(has?'معاه':'إديه')+'</div></div>';
+  }).join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" onclick="document.getElementById(\'pick\').remove()">اقفل</button></div></div>';
+  box.addEventListener('click',e=>{ if(e.target===box) box.remove(); });
+  document.body.appendChild(box);
+}
+async function grantItem(kind,item,label){
+  try{ await rpc('admin_grant_item',{p_token:token,p_username:CURUSER.username,p_kind:kind,p_item:item,p_label:label||null});
+    const p=$('pick'); if(p)p.remove(); await openUser(CURUSER.username); }
+  catch(e){ alert(e.message); }
+}
+async function revokeItem(kind,item){
+  if(!confirm('تقفل '+item+' عن '+CURUSER.username+'؟ مش هيقدر يستخدمه تاني.')) return;
+  try{ await rpc('admin_revoke_item',{p_token:token,p_username:CURUSER.username,p_kind:kind,p_item:item}); await openUser(CURUSER.username); }
+  catch(e){ alert(e.message); }
+}
+async function unrevokeItem(kind,item){
+  try{ await rpc('admin_unrevoke_item',{p_token:token,p_username:CURUSER.username,p_kind:kind,p_item:item}); await openUser(CURUSER.username); }
+  catch(e){ alert(e.message); }
+}
+async function setTier(username,tier){
+  try{ await rpc('admin_set_tier',{p_token:token,p_username:username,p_tier:tier}); }catch(e){ alert(e.message); }
+}
+async function titlePicker(){
+  try{ CUSTOM=await rpc('admin_titles',{p_token:token}); }catch(e){ CUSTOM=[]; }
+  const old=$('tpick'); if(old) old.remove();
+  const box=document.createElement('div'); box.id='tpick'; box.className='sheet'; box.style.zIndex=90;
+  box.innerHTML='<div><h2>إدي لقب</h2>'+(CUSTOM.length? CUSTOM.map(t=>
+    '<div class="user"><div class="grow"><span class="ttchip ct-'+(CTMAP[t.color]||'a')+'">'+esc(t.name)+'</span></div>'+
+    '<button class="small" onclick="grantTitle(\''+t.id+'\')">إديه</button></div>').join('')
+    : '<p class="muted">مفيش ألقاب مخصصة. اعمل واحد من تاب الألقاب.</p>')+
+    '<div class="row" style="margin-top:12px"><button class="ghost" onclick="document.getElementById(\'tpick\').remove()">اقفل</button></div></div>';
+  box.addEventListener('click',e=>{ if(e.target===box) box.remove(); });
+  document.body.appendChild(box);
+}
+async function grantTitle(id){
+  try{ await rpc('admin_title_grant',{p_token:token,p_username:CURUSER.username,p_title:id});
+    const p=$('tpick'); if(p)p.remove(); await openUser(CURUSER.username); }
+  catch(e){ alert(e.message); }
+}
+async function revokeTitle(id){
+  try{ await rpc('admin_title_revoke',{p_token:token,p_username:CURUSER.username,p_title:id}); await openUser(CURUSER.username); }
+  catch(e){ alert(e.message); }
+}
+
+async function loadBans(){
+  $('t-bans').innerHTML='<div class="card"><h2>حظر حساب أو جهاز</h2>'+
+    '<label>يوزرنيم الحساب</label><input id="banUser" placeholder="username" dir="ltr">'+
+    '<label>السبب (اختياري)</label><input id="banReason" placeholder="مثال: سب وقلة أدب">'+
+    '<div class="row" style="margin-top:12px"><button class="danger" onclick="banUser()">احظر الحساب</button>'+
+    '<button class="ghost" onclick="banDevice()">احظر الجهاز</button></div>'+
+    '<p class="muted" style="margin-top:10px">حظر الجهاز بيمنع أي حساب جديد يتعمل أو يتفتح من نفس الجهاز.</p></div>'+
+    '<div class="card"><h2>الأجهزة وأسماء المستخدمين</h2><p class="muted">كل جهاز والأسماء اللي اتفتحت عليه — شوفهم قبل ما تحظر.</p><input id="devq" placeholder="دوّر بيوزرنيم أو hash" oninput="debounceDevs()"><div id="devList" class="muted" style="margin-top:10px">بيتحمّل…</div></div>'+
+    '<div class="card"><h2>الحسابات المحظورة</h2><div id="bUsers" class="muted">بيتحمّل…</div></div>'+
+    '<div class="card"><h2>الأجهزة المحظورة</h2><div id="bDevices" class="muted">بيتحمّل…</div></div>';
+  try{
+    const b=await rpc('admin_bans',{p_token:token});
+    $('bUsers').innerHTML=(b.users&&b.users.length)? b.users.map(u=>
+      '<div class="user"><div class="grow"><div class="u-name">'+esc(u.name||u.username)+'</div>'+
+      '<div class="u-sub">@'+esc(u.username)+'</div>'+(u.reason?'<div class="muted">السبب: '+esc(u.reason)+'</div>':'')+'</div>'+
+      '<button class="small ghost" onclick="unbanUser(\''+esc(u.username)+'\')">فك الحظر</button></div>').join('') : '<p class="muted">مفيش حسابات محظورة.</p>';
+    $('bDevices').innerHTML=(b.devices&&b.devices.length)? b.devices.map(d=>
+      '<div class="user"><div class="grow"><div class="u-name">'+(d.username?('@'+esc(d.username)):'جهاز مش معروف')+(d.label?(' · '+esc(d.label)):'')+'</div>'+
+      '<div class="u-sub" dir="ltr">'+esc(String(d.hash||d.device||'').slice(0,18))+'…</div>'+(d.reason?'<div class="muted">السبب: '+esc(d.reason)+'</div>':'')+'</div>'+
+      '<button class="small ghost" onclick="unbanDeviceHash(\''+esc(d.hash||d.device)+'\')">فك حظر الجهاز</button></div>').join('') : '<p class="muted">مفيش أجهزة محظورة.</p>';
+  }catch(e){ $('bUsers').textContent='مش عارفين نحمّل: '+e.message; }
+  loadDevices();
+}
+let _devT=null;
+function debounceDevs(){ clearTimeout(_devT); _devT=setTimeout(function(){ loadDevices(); },350); }
+async function loadDevices(){
+  const box=$('devList'); if(!box) return;
+  const q=(($('devq')||{}).value||'').trim();
+  try{
+    const rows=await rpcRaw('admin_device_users',{p_token:token,p_search:q||null})||[];
+    if(!rows.length){ box.innerHTML='<p class="muted">مفيش أجهزة'+(q?' بالبحث ده':'')+'.</p>'; return; }
+    const devName=function(d){
+      if(d.label && d.label!==d.hash) return d.label;
+      const mm=[d.manufacturer,d.model].filter(Boolean).join(' ');
+      return mm||'جهاز قديم';
+    };
+    const devRow=function(d){
+      const us=(d.users||[]).map(function(u){ return '@'+esc(u.username)+(u.name&&u.name!==u.username?' ('+esc(u.name)+')':''); }).join(' · ');
+      const mm=[d.manufacturer,d.model].filter(Boolean).join(' ');
+      const nm=devName(d);
+      const banned=d.banned_at?'<span class="pill">محظور</span>':'';
+      return '<div class="user"><div class="grow"><div class="u-name">'+esc(nm)+' '+banned+'</div>'+
+        (mm&&nm!==mm?'<div class="muted">'+esc(mm)+'</div>':'')+
+        '<div class="u-sub" dir="ltr" style="font-size:11px;opacity:.7">'+esc(String(d.hash||'').slice(0,16))+'…</div>'+
+        '<div class="muted">'+(us||'مفيش حساب مرتبط بالجهاز')+'</div></div>'+
+        (d.banned_at? '<button class="small ghost" onclick="unbanDeviceHash(\''+esc(d.hash)+'\')">فك الحظر</button>'
+                    : '<button class="small danger" onclick="banDeviceHash(\''+esc(d.hash)+'\')">احظر الجهاز</button>')+
+        '</div>';
+    };
+    const withU=rows.filter(function(d){ return (d.users||[]).length>0; });
+    const noU=rows.filter(function(d){ return !(d.users||[]).length; });
+    let html='';
+    if(withU.length){ html+='<div class="muted" style="margin-bottom:6px">'+withU.length+' جهاز عليه حسابات</div>'+withU.slice(0,60).map(devRow).join(''); }
+    else { html+='<p class="muted">مفيش أجهزة عليها حسابات'+(q?' بالبحث ده':'')+'.</p>'; }
+    if(noU.length){ html+='<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">أجهزة من غير حساب ('+noU.length+')</summary>'+noU.slice(0,40).map(devRow).join('')+'</details>'; }
+    box.innerHTML=html;
+  }catch(e){ box.textContent='مش عارفين نحمّل الأجهزة: '+e.message; }
+}
+async function banUser(){
+  const u=($('banUser').value||'').trim().replace('@','');
+  if(!u){ alert('اكتب يوزرنيم'); return; }
+  try{ await rpc('admin_ban_user',{p_token:token,p_username:u,p_reason:($('banReason').value||'').trim()||null}); alert('اتحظر @'+u); loadBans(); }
+  catch(e){ alert(e.message); }
+}
+async function banDevice(){
+  const u=($('banUser').value||'').trim().replace('@','');
+  if(!u){ alert('اكتب يوزرنيم صاحب الجهاز'); return; }
+  try{ const r=await rpc('admin_ban_device',{p_token:token,p_username:u,p_reason:($('banReason').value||'').trim()||null}); alert('اتحظر '+r.devices+' جهاز'); loadBans(); }
+  catch(e){ alert(e.message); }
+}
+async function unbanUser(u){ try{ await rpc('admin_unban_user',{p_token:token,p_username:u}); loadBans(); }catch(e){ alert(e.message); } }
+async function unbanDevice(d){ try{ await rpc('admin_unban_device',{p_token:token,p_device:d}); loadBans(); }catch(e){ alert(e.message); } }
+
+/* ---------- المجموعات ---------- */
+function relTime(iso){
+  if(!iso) return 'مفيش';
+  const d=new Date(iso).getTime(); if(isNaN(d)) return 'مفيش';
+  const s=Math.floor((Date.now()-d)/1000);
+  if(s<60) return 'دلوقتي';
+  if(s<3600) return 'من '+Math.floor(s/60)+' دقيقة';
+  if(s<86400) return 'من '+Math.floor(s/3600)+' ساعة';
+  if(s<2592000) return 'من '+Math.floor(s/86400)+' يوم';
+  return 'من '+Math.floor(s/2592000)+' شهر';
+}
+function engageOf(g){
+  const m7=g.msgs_7d||0, a7=g.active_7d||0;
+  if(m7>=20 && a7>=2) return {t:'جيد', c:'ok'};
+  if(m7>=5) return {t:'متوسط', c:'warn'};
+  return {t:'ضعيف', c:''};
+}
+function groupsShell(){
+  $('t-groups').innerHTML='<div class="card"><h2>المجموعات</h2>'+
+    '<input id="gSearch" placeholder="دوّر باسم الجروب" oninput="clearTimeout(window._gt);window._gt=setTimeout(loadGroups,350)">'+
+    '<div id="gList" class="muted" style="margin-top:12px">بيتحمّل…</div></div>';
+}
+async function loadGroups(){
+  if(!$('gList')) groupsShell();
+  const box=$('gList'); box.textContent='بيتحمّل…';
+  const q=($('gSearch')&&$('gSearch').value||'').trim();
+  let rows=[];
+  try{ rows=await rpc('admin_groups',{p_token:token,p_q:q||null}); }
+  catch(e){ box.textContent='مش عارفين نحمّل: '+e.message; return; }
+  const list=rows||[];
+  if(!list.length){ box.innerHTML='<p class="muted">مفيش مجموعات'+(q?' بالاسم ده':'')+'.</p>'; return; }
+  box.innerHTML='<div class="muted" style="margin-bottom:6px">'+list.length+' جروب</div>'+list.map(g=>{
+    const e=engageOf(g);
+    return '<div class="user"><div class="grow">'+
+      '<div class="u-name">'+esc(g.name||'جروب')+
+        (g.verified?' <span class="pill ok">موثّق</span>':'')+
+        (g.official?' <span class="pill">رسمي</span>':'')+
+        (g.locked?' <span class="pill warn">مقفول</span>':'')+'</div>'+
+      '<div class="u-sub">'+g.members+' عضو · '+g.msgs+' رسالة</div>'+
+      '<div class="muted" style="margin-top:2px">آخر تفاعل: '+relTime(g.last_at)+' · النشاط في ٧ أيام: '+g.msgs_7d+' رسالة من '+g.active_7d+' عضو</div>'+
+      '</div>'+
+      '<div style="text-align:left">'+
+        '<div class="pill '+e.c+'" style="margin-bottom:6px;display:inline-block">التفاعل: '+e.t+'</div><br>'+
+        (g.verified
+          ? '<button class="small ghost" onclick="verifyGroup(\''+g.id+'\',false)">شيل التوثيق</button>'
+          : '<button class="small" onclick="verifyGroup(\''+g.id+'\',true)">توثيق</button>')+
+      '</div></div>';
+  }).join('');
+}
+/* ---------- رسالة من النظام ---------- */
+function loadBroadcast(){
+  $('t-broadcast').innerHTML='<div class="card"><h2>رسالة من النظام</h2>'+
+    '<p class="muted">بتظهر لكل المستخدمين مرة واحدة. الأحدث بس هو اللي بيظهر لو بعت أكتر من واحدة وهو مش موجود.</p>'+
+    '<label>الموضوع</label><input id="bcSubj" placeholder="مثال: تم إضافة كذا">'+
+    '<label>نص الرسالة</label><textarea id="bcBody" rows="4" placeholder="اكتب الرسالة…"></textarea>'+
+    '<div class="row" style="margin-top:12px"><button onclick="sendBroadcast()">إرسال لكل المستخدمين</button></div>'+
+    '<div id="bcMsg" class="muted" style="margin-top:8px"></div></div>'+
+    '<div class="card"><h2>آخر الرسايل</h2><div id="bcList" class="muted">بيتحمّل…</div></div>';
+  loadBroadcastList();
+}
+async function loadBroadcastList(){
+  const box=$('bcList'); if(!box) return;
+  try{
+    const rows=await rpc('admin_broadcast_list',{p_token:token})||[];
+    box.innerHTML = rows.length ? rows.map(b=>
+      '<div class="user"><div class="grow"><div class="u-name">'+esc(b.subject)+'</div>'+
+      '<div class="muted" style="white-space:pre-wrap">'+esc((b.body||'').slice(0,160))+'</div>'+
+      '<div class="u-sub">'+relTime(b.created_at)+' · #'+b.id+'</div></div></div>').join('')
+      : '<p class="muted">مفيش رسايل لسه.</p>';
+  }catch(e){ box.textContent='مش عارفين نحمّل: '+e.message; }
+}
+async function sendBroadcast(){
+  const subj=($('bcSubj').value||'').trim(), body=($('bcBody').value||'').trim();
+  const out=$('bcMsg');
+  if(!subj||!body){ out.textContent='اكتب الموضوع والنص'; return; }
+  if(!confirm('تبعت الرسالة دي لكل المستخدمين دلوقتي؟')) return;
+  try{
+    await rpc('admin_broadcast_send',{p_token:token,p_subject:subj,p_body:body});
+    $('bcSubj').value=''; $('bcBody').value='';
+    out.textContent='اتبعتت ✅ هتظهر لكل مستخدم مرة واحدة.';
+    loadBroadcastList();
+  }catch(e){ out.textContent=e.message; }
+}
+
+/* ---------- ستريك: ملابس ---------- */
+function loadStreakAdmin(){
+  $('t-streak').innerHTML='<div class="card"><h2>الاستريكات</h2>'+
+    '<p class="muted">كل ستريك معمول: مين فعّله، ومع مين، وعدد الأيام، والمستوى (كل ٧ أيام متصلة = مستوى، من غير سقف). الملابس بتتفتح عند المستوى 5.</p>'+
+    '<label>دوّر باسم المستخدم أو اسم الستريك</label><input id="stkQ" placeholder="username" oninput="renderStreaks()">'+
+    '<label>فلتر بالمستوى</label><select id="stkLv" onchange="renderStreaks()"><option value="">كل المستويات</option></select>'+
+    '<div id="stkList" class="muted" style="margin-top:10px">بيتحمّل…</div></div>'+
+    '<div class="card"><h2>ملابس الستريك</h2>'+
+    '<p class="muted">من غير اسم مستخدم = اللبسة تظهر لكل الحسابات. لو كتبت اسم مستخدم، تبقى لحسابه لوحده. أي لبسة بتتلبس لازم الطرف التاني يوافق عليها في الشات.</p>'+
+    '<label>اسم اللبسة</label><input id="skLabel" placeholder="مثال: طاقية صوف">'+
+    '<label>لحساب معين (اتركه فاضي = الكل)</label><input id="skOwner" dir="ltr" placeholder="username">'+
+    '<label>المكان على الحيوان</label><select id="skSlot">'+
+      '<option value="hat">طاقية / كاب (على الدماغ)</option>'+
+      '<option value="glasses">نظارة (على الوش)</option>'+
+      '<option value="scarf">شال (حوالين الرقبة)</option>'+
+      '<option value="shirt">تيشيرت (على الجسم)</option>'+
+      '<option value="pants">بنطلون (على الرجلين)</option>'+
+    '</select>'+
+    '<label>الصورة (PNG أو SVG بخلفية شفافة)</label><input id="skFile" type="file" accept="image/*">'+
+    '<div id="skPrev" class="muted" style="margin-top:8px"></div>'+
+    '<div class="row" style="margin-top:12px"><button onclick="addStreakCloth()">أضف اللبسة</button></div>'+
+    '<div id="skOut" class="muted" style="margin-top:8px"></div></div>'+
+    '<div class="card"><h2>الموجود</h2><div id="skList" class="muted">بيتحمّل…</div></div>';
+  window._skImage='';
+  $('skFile').onchange=async function(){
+    const f=this.files&&this.files[0];
+    window._skImage='';
+    if(!f){ $('skPrev').textContent=''; return; }
+    try{
+      const url=await fileToDataURL(f);
+      window._skImage=url;
+      $('skPrev').innerHTML='<img src="'+esc(url)+'" style="width:64px;height:64px;object-fit:contain;border-radius:12px;background:#f4f1ff;padding:4px">';
+    }catch(e){ $('skPrev').textContent='مش عارفين نقرا الصورة: '+e.message; }
+  };
+  loadStreakList();
+  loadStreaksList();
+}
+let _stkRows=[];
+async function loadStreaksList(){
+  const box=$('stkList'); if(!box) return;
+  try{ _stkRows=await rpc('admin_streaks',{p_token:token})||[]; }
+  catch(e){ box.textContent='مش عارفين نحمّل: '+e.message; return; }
+  const sel=$('stkLv');
+  if(sel){
+    const maxLv=_stkRows.reduce((m,r)=>Math.max(m,Number(r.level)||1),1);
+    let o='<option value="">كل المستويات</option>';
+    for(let i=1;i<=maxLv;i++) o+='<option value="'+i+'">المستوى '+i+'</option>';
+    sel.innerHTML=o;
+  }
+  renderStreaks();
+}
+function renderStreaks(){
+  const box=$('stkList'); if(!box) return;
+  const q=(($('stkQ')&&$('stkQ').value)||'').trim().toLowerCase();
+  const lv=(($('stkLv')&&$('stkLv').value)||'');
+  const rows=(_stkRows||[]).filter(function(r){
+    if(lv && String(r.level)!==lv) return false;
+    if(!q) return true;
+    return (((r.created_by_name||'')+' '+(r.partner_name||'')+' '+(r.name||'')).toLowerCase().indexOf(q)>=0);
+  });
+  if(!rows.length){ box.innerHTML='<p class="muted">مفيش استريكات مطابقة.</p>'; return; }
+  box.innerHTML='<div class="muted" style="margin-bottom:6px">'+rows.length+' ستريك</div>'+rows.map(function(r){
+    return '<div class="user"><div class="grow"><div class="u-name">'+esc(r.name||'بدون اسم')+' · المستوى '+r.level+'</div>'+
+      '<div class="u-sub">فعّله @'+esc(r.created_by_name||'؟')+' مع '+(r.orphan?'<b style="color:#e11d48">شات متمسوح</b>':'@'+esc(r.partner_name||'؟'))+' · '+r.days+' يوم · '+
+        (r.frozen ? '<b style="color:#6b7280">متجمّد — فاضل '+r.window_left+' أيام</b>' : (r.days>0 ? '<b style="color:#16a34a">نشط</b>' : '<b style="color:#b45309">مصفّر</b>'))+
+        ' · ابتدى '+String(r.created_at||'').slice(0,10)+'</div></div></div>';
+  }).join('');
+}
+async function fileToDataURL(file){
+  if(/svg/i.test(file.type)){
+    const t=await file.text();
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(t);
+  }
+  const bmp=await createImageBitmap(file);
+  const max=256, sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(bmp.width*sc)); c.height=Math.max(1,Math.round(bmp.height*sc));
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return c.toDataURL('image/png');
+}
+async function addStreakCloth(){
+  const out=$('skOut'); out.textContent='';
+  if(!window._skImage){ out.textContent='اختار صورة الأول'; return; }
+  try{
+    await rpc('admin_streak_add',{p_token:token,p_label:($('skLabel').value||'').trim(),
+      p_image:window._skImage,p_owner:($('skOwner').value||'').trim()||null,
+      p_slot:($('skSlot')&&$('skSlot').value)||'hat'});
+    out.textContent='اتضافت ✅';
+    $('skLabel').value=''; $('skOwner').value=''; $('skFile').value=''; $('skPrev').textContent=''; window._skImage='';
+    loadStreakList();
+  }catch(e){ out.textContent=e.message; }
+}
+async function loadStreakList(){
+  const box=$('skList'); if(!box) return;
+  let rows=[];
+  try{ rows=await rpc('admin_streak_clothes',{p_token:token}); }
+  catch(e){ box.textContent='مش عارفين نحمّل: '+e.message; return; }
+  const list=rows||[];
+  if(!list.length){ box.innerHTML='<p class="muted">مفيش ملابس لسه.</p>'; return; }
+  box.innerHTML='<div class="muted" style="margin-bottom:6px">'+list.length+' لبسة</div>'+list.map(c=>
+    '<div class="user"><img src="'+esc(c.image)+'" style="width:46px;height:46px;object-fit:contain;border-radius:12px;background:#f4f1ff;padding:3px">'+
+    '<div class="grow" style="margin-inline-start:10px"><div class="u-name">'+esc(c.label||'بدون اسم')+'</div>'+
+    '<div class="u-sub">'+(c.owner_name?('لـ @'+esc(c.owner_name)):'لكل الحسابات')+' · '+(SLOT_AR[c.slot]||c.slot||'')+' · متلبسة في '+c.worn_by+' ستريك</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:6px">'+
+      (c.owner_name?('<button class="small ghost" onclick="delStreakCloth('+c.id+',\'account\')">امسح من الحساب</button>'):'')+
+      '<button class="small ghost" onclick="delStreakCloth('+c.id+',\'all\')">امسح من الكل</button>'+
+    '</div></div>').join('');
+}
+const SLOT_AR={hat:'طاقية/كاب',glasses:'نظارة',scarf:'شال',shirt:'تيشيرت',pants:'بنطلون'};
+async function delStreakCloth(id,scope){
+  const txt = scope==='account' ? 'تمسح اللبسة دي من الحساب ده؟' : 'تمسح اللبسة دي من كل الحسابات؟ (هتتشال من أي ستريك لابسها)';
+  if(!confirm(txt)) return;
+  try{ await rpc('admin_streak_del',{p_token:token,p_id:id,p_scope:scope||'all'}); loadStreakList(); }
+  catch(e){ alert(e.message); }
+}
+
+/* ---------- تحديث التطبيق ---------- */
+async function loadAppUpdate(){
+  $('t-update').innerHTML='<div class="card"><h2>تحديث التطبيق</h2>'+
+    '<p class="muted">مقفول افتراضيًا. مفيش إنذار ولا إجبار غير لما تشغّله من هنا بنفسك. الإنذار بيظهر للأجهزة اللي versionCode بتاعها أقل من الرقم اللي هنا.</p>'+
+    '<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="auEnabled" style="width:auto"> تحديث إجباري شغّال</label>'+
+    '<label>أقل نسخة مسموحة (versionCode)</label><input id="auCode" type="number" inputmode="numeric" dir="ltr" placeholder="19">'+
+    '<label>نص الرسالة</label><input id="auMsg" placeholder="فيه تحديث جديد، حدّث التطبيق عشان تكمّل">'+
+    '<label>لينك ملف الـ APK</label><input id="auUrl" dir="ltr" placeholder="https://hamsaapp.duckdns.org/app/hamsa-1.9.6.apk">'+
+    '<div class="row" style="margin-top:12px"><button onclick="saveAppUpdate()">حفظ</button></div>'+
+    '<div id="auMsgOut" class="muted" style="margin-top:8px"></div></div>';
+  try{
+    const r=await rpc('admin_app_update_get',{p_token:token});
+    $('auEnabled').checked=!!r.enabled;
+    $('auCode').value=(r.min_version_code||'');
+    $('auMsg').value=r.message||'';
+    $('auUrl').value=r.apk_url||'https://hamsaapp.duckdns.org/app/hamsa-1.9.6.apk';
+  }catch(e){ $('auMsgOut').textContent=e.message; }
+}
+async function saveAppUpdate(){
+  const out=$('auMsgOut');
+  try{
+    await rpc('admin_app_update_set',{p_token:token,p_enabled:$('auEnabled').checked,
+      p_min_version_code: parseInt($('auCode').value||'0',10)||0,p_message:$('auMsg').value.trim(),p_apk_url:$('auUrl').value.trim()});
+    out.textContent='اتحفظ ✅';
+  }catch(e){ out.textContent=e.message; }
+}
+
+async function verifyGroup(id,on){
+  try{
+    await rpc('admin_group_verify',{p_token:token,p_group:id,p_verified:!!on});
+    loadGroups();
+  }catch(e){ alert(e.message); }
+}
+
+async function loadTitles(){
+  try{ CUSTOM=await rpc('admin_titles',{p_token:token}); }catch(e){ CUSTOM=[]; }
+  $('t-titles').innerHTML='<div class="card"><h2>لقب جديد</h2>'+
+    '<label>اسم اللقب</label><input id="tname" placeholder="مثال: ملك همسة" maxlength="40">'+
+    '<label>اللون</label><div class="row" id="tcolors">'+Object.keys(COLORS).map((k,i)=>
+      '<button class="chip'+(i===0?' on':'')+'" data-c="'+k+'" onclick="pickColor(this,\''+k+'\')"><span class="sw c-'+k+'"></span>'+COLORS[k]+'</button>').join('')+'</div>'+
+    '<div class="row" style="margin-top:12px"><button onclick="createTitle()">اعمل اللقب</button></div></div>'+
+    '<div class="card"><h2>الألقاب المخصصة ('+CUSTOM.length+')</h2>'+
+    (CUSTOM.length? CUSTOM.map(t=>'<div class="user"><div class="grow"><span class="ttchip ct-'+(CTMAP[t.color]||'a')+'">'+esc(t.name)+'</span></div>'+
+      '<button class="small" onclick="grantFromTitles(\''+t.id+'\')">إديه لمستخدم</button>'+
+      '<button class="small ghost" style="color:var(--bad)" onclick="deleteTitle(\''+t.id+'\',\''+esc(t.name)+'\')">حذف اللقب</button></div>').join('')
+      : '<p class="muted">مفيش ألقاب مخصصة لسه.</p>')+'</div>'+
+    '<div class="card"><h2>ألقاب التطبيق</h2><div>'+Object.keys(TITLES).map(k=>'<span class="chip">'+esc(TITLES[k])+'</span>').join('')+'</div>'+
+    '<p class="muted" style="margin-top:8px">دي ألقاب بتتفتح لوحدها مع الرسايل والوقت والباقة، مش بتتدي من هنا.</p></div>';
+  window._tcolor='uc_a';
+}
+function pickColor(btn,c){ window._tcolor=c; document.querySelectorAll('#tcolors .chip').forEach(b=>b.classList.toggle('on',b===btn)); }
+async function grantFromTitles(id){
+  const uname=(prompt('اكتب يوزرنيم اللي تديله اللقب')||'').trim();
+  if(!uname) return;
+  try{ await rpc('admin_title_grant',{p_token:token,p_username:uname.replace('@',''),p_title:id}); alert('اتدی لـ @'+uname.replace('@','')); }
+  catch(e){ alert(e.message); }
+}
+async function deleteTitle(id,name){
+  if(!confirm('تحذف لقب «'+name+'» خالص من القايمة؟ هيتشال من كل اللي معاه.')) return;
+  try{ await rpc('admin_title_delete',{p_token:token,p_title:id}); loadTitles(); }
+  catch(e){ alert(e.message); }
+}
+async function createTitle(){
+  const nm=($('tname')||{}).value||'';
+  if(!nm.trim()){ alert('اكتب اسم اللقب'); return; }
+  try{ await rpc('admin_title_create',{p_token:token,p_name:nm.trim(),p_color:window._tcolor||'uc_a'}); loadTitles(); }
+  catch(e){ alert(e.message); }
+}
+boot();
+</script>
+</body>
+</html>
